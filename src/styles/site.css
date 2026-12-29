@@ -1,0 +1,244 @@
+/* The design's own colours, and the ground of the maps. */
+:root {
+  --sun: #fcb72b;
+  --ink-900: #333a44;
+  --block: #e5ecf4;
+  --street: #ffffff;
+  --park: #cfe3c8;
+  --water: #b9d6ee;
+}
+
+.dark {
+  --ink-900: #14181e;
+  --block: #323b49;
+  --street: #475264;
+  --park: #3a5341;
+  --water: #24415c;
+}
+
+@theme inline {
+  --color-sun: var(--sun);
+  --color-ink-900: var(--ink-900);
+  --color-block: var(--block);
+  --color-street: var(--street);
+  --color-park: var(--park);
+  --color-water: var(--water);
+  --color-white: #ffffff;
+  --color-black: #000000;
+}
+
+/* The width of a page's content: the design's 1110, less on smaller screens. */
+@utility frame {
+  width: min(100% - 4rem, 69.375rem);
+  margin-inline: auto;
+
+  @media (width >= 48rem) {
+    width: min(100% - 5rem, 69.375rem);
+  }
+}
+
+@utility title-section {
+  @apply font-display text-[32px] leading-8 font-bold tracking-[-1.4px] text-fg md:text-[48px] md:leading-12 md:tracking-[-2.1px];
+}
+
+@utility title-item {
+  @apply font-display text-[24px] leading-7 font-bold tracking-[-1px] text-fg;
+}
+
+/* Arabic is joined up: nothing between its letters may be squeezed, and its lines need more room. */
+[dir='rtl'] :is(h1, h2, h3, .title-item, .title-section) {
+  letter-spacing: 0;
+  line-height: 1.3;
+}
+
+.arrow {
+  position: absolute;
+  inset-inline-start: calc(50% + var(--xm));
+  top: var(--ym);
+  pointer-events: none;
+
+  @media (width >= 48rem) {
+    inset-inline-start: calc(50% + var(--xt));
+    top: var(--yt);
+  }
+
+  @media (width >= 64rem) {
+    inset-inline-start: calc(50% + var(--xd));
+    top: var(--yd);
+  }
+}
+
+/* The grey line that joins the three steps, behind them. */
+.steps {
+  isolation: isolate;
+}
+
+.steps li {
+  position: relative;
+}
+
+@media (width >= 48rem) and (width < 64rem) {
+  .steps li::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 41px;
+    z-index: -1;
+    top: -10rem;
+    bottom: 50%;
+    width: 15px;
+    background: var(--border);
+  }
+}
+
+@media (width >= 64rem) {
+  .steps li::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset-inline: -50vw calc(100% - 3rem);
+    top: 41px;
+    height: 15px;
+    background: var(--border);
+  }
+}
+
+.faq[open] > summary > :last-child {
+  rotate: 180deg;
+}
+
+/* A city's flag on the world map: a dot on a phone, its name above. */
+.pin-city {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--sun);
+  color: #495567;
+  translate: -50% 0;
+
+  @media (width < 48rem) {
+    top: calc(var(--y) + 14%);
+  }
+
+  @media (width >= 48rem) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 189px;
+    height: 72px;
+    border-radius: 0;
+    font: 700 24px/28px var(--font-display);
+    letter-spacing: -1px;
+    transition: background-color 0.15s;
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: 100%;
+      border: 16px solid transparent;
+      border-top-color: var(--sun);
+      border-bottom-width: 0;
+      transition: border-color 0.15s;
+    }
+
+    &:hover {
+      background: #ffd06f;
+    }
+
+    &:hover::after {
+      border-top-color: #ffd06f;
+    }
+  }
+
+  @media (width >= 48rem) and (width < 72rem) {
+    width: 118px;
+    height: 48px;
+    font-size: 16px;
+  }
+}
+
+.on-ink :is(a, button) {
+  color: #a3acb9;
+
+  &:hover {
+    background: rgb(255 255 255 / 10%);
+    color: #ffffff;
+  }
+}
+
+.pin {
+  transition: scale 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.pin.is-picked {
+  scale: 1.35;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ping {
+    animation: ping 2s ease-out infinite;
+  }
+
+  .hero-arrow {
+    animation: drive-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  @supports (animation-timeline: view()) {
+    /* The arrows drive in as their pictures arrive. */
+    .arrow > img {
+      animation: drive linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+    }
+
+    .steps li::before {
+      transform-origin: left;
+      animation: grow linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+
+    [dir='rtl'] .steps li::before {
+      transform-origin: right;
+    }
+  }
+}
+
+@keyframes ping {
+  from {
+    transform: scale(0.6);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(2);
+  }
+}
+
+@keyframes drive-in {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes drive {
+  from {
+    clip-path: inset(0 0 0 var(--from, 60%));
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}
