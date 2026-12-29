@@ -2,7 +2,7 @@
 
 Shared scooters for four cities: find one on the map, unlock it, ride it and park it.
 
-**Live:** https://LIVE
+**Live:** https://scoot-rho-seven.vercel.app
 
 ## What it does
 
