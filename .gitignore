@@ -8,3 +8,4 @@ next-env.d.ts
 .vercel
 coverage
 .DS_Store
+AGENTS.md
